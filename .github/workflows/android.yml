@@ -11,8 +11,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Download repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -26,8 +27,10 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept SDK licenses and install packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project ZIP
         run: |
@@ -45,6 +48,3 @@ jobs:
         with:
           name: YummyCheat-Demo-APK
           path: project/**/build/outputs/apk/debug/*.apk
-        uses: uses: android-actions/setup-android@v3
-with:
-  packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
