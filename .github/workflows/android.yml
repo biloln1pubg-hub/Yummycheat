@@ -45,4 +45,7 @@ jobs:
         with:
           name: YummyCheat-Demo-APK
           path: project/**/build/outputs/apk/debug/*.apk
-
+                - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+              - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
